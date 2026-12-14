@@ -1,8 +1,8 @@
 package io.cucumber.glue;
 
-import io.cucumber.java.en.Given;
 import io.cucumber.core.Context;
 import io.cucumber.core.Manager;
+import io.cucumber.java.en.Given;
 
 public class Navigation extends Context {
 
@@ -15,4 +15,5 @@ public class Navigation extends Context {
     manager.getDriver().get(url);
     stash("exampleKey1", "exampleValue1");
   }
+
 }

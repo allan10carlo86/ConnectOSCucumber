@@ -1,8 +1,5 @@
 package io.cucumber.pages;
 
-import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.support.PageFactory;
-import java.time.Duration;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 public class Page {
@@ -11,15 +8,14 @@ public class Page {
 
   public Page(ChromeDriver driver) {
     this.driver = driver;
-    PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(5)), this);
-    waitForPageLoad();
   }
 
   public void waitForPageLoad() {
     try {
-      Thread.sleep(Duration.ofSeconds(5));
+      Thread.sleep(5000);
     } catch (InterruptedException e) {
-      throw new RuntimeException(e);
+      Thread.currentThread().interrupt();
+      throw new IllegalStateException("Interrupted while waiting for the page to load", e);
     }
   }
 }
